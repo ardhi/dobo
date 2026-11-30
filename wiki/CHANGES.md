@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-30
+
+- [2.47.6] Update on `model.sanitizeRecord()`
+
 ## 2026-11-29
 
 - [2.47.5] Bug fix in `helper.collectModels()`
