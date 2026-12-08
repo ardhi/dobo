@@ -25,12 +25,14 @@ async function attachment (req, reply) {
     item = find(items, i => {
       let [, model, id, field, file] = i.fullPath.split('/')
       file = decodeURI(file)
+      const fileCond = file === req.params.file || path.basename(file, path.extname(file)) === req.params.file
       return model === pascalCase(req.params.model) &&
         id === decodeURI(req.params.id) &&
         field === decodeURI(req.params.field) &&
-        (file === req.params.file || path.basename(file, path.extname(file)) === req.params.file)
+        fileCond
     })
   }
+  if (!item && req.params.file === 'main') item = items[0]
   if (!item) return await handleNotFound.call(this, req, reply)
   if (req.query.thumbnail) {
     const dir = path.dirname(item.file)

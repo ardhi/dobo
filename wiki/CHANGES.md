@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- [2.49.2] Bug fix in attachment handling for main file
 - [2.49.1] Bug fix in `model.sanitizeStatRecord()`
 - [2.49.0] Add `model.sanitizeStatRecord()`
 - [2.49.0] Add many small improvements and optimizations
