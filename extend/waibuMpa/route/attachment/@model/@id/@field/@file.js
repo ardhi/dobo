@@ -3,6 +3,7 @@ import path from 'path'
 async function handleNotFound (req, reply) {
   const { isEmpty, isString } = this.app.lib._
   const { routePath } = this.app.waibu
+  if (req.query.meta) return {}
   if (!req.query.notfound) throw this.error('_notFound', { noContent: true })
   const ext = path.extname(req.params.file)
   const replacer = isString(req.query.notfound) ? req.query.notfound : `waibuStatic.asset:/not-found${isEmpty(ext) ? '.png' : ext}`
@@ -10,7 +11,7 @@ async function handleNotFound (req, reply) {
 }
 
 async function attachment (req, reply) {
-  const { isEmpty, find, last } = this.app.lib._
+  const { isEmpty, find, last, pick } = this.app.lib._
   const { pascalCase } = this.app.lib.aneka
   const { createThumbnail } = this.app.bajoExtra ?? {}
   const { fs } = this.app.lib
@@ -22,11 +23,12 @@ async function attachment (req, reply) {
   else if (req.params.file === '_last') item = last(items)
   if (!item) {
     item = find(items, i => {
-      const [, model, id, field, file] = i.fullPath.split('/')
+      let [, model, id, field, file] = i.fullPath.split('/')
+      file = decodeURI(file)
       return model === pascalCase(req.params.model) &&
         id === decodeURI(req.params.id) &&
         field === decodeURI(req.params.field) &&
-        file === decodeURI(req.params.file)
+        (file === req.params.file || path.basename(file, path.extname(file)) === req.params.file)
     })
   }
   if (!item) return await handleNotFound.call(this, req, reply)
@@ -48,6 +50,7 @@ async function attachment (req, reply) {
     item.mimeType = 'image/png'
     item.file = dest
   }
+  if (req.query.meta) return pick(item, ['fileName', 'mimeType', 'url', 'thumbnail'])
   if (!isEmpty(item.mimeType)) reply.header('Content-Type', item.mimeType)
   const stream = fs.createReadStream(item.file)
   reply.send(stream)

@@ -83,7 +83,7 @@ const propertyType = {
 }
 
 const commonPropertyTypes = ['name', 'type', 'required', 'rules', 'validator', 'ref', 'default', 'values', 'rulesMsg', 'immutable', 'feature', 'format', 'getValue', 'virtual', 'strict']
-const nqlTokens = ['[', '~', '^', '$', '-']
+const nqlTokens = ['~', '^', '$', '-']
 
 /**
  * Plugin factory
@@ -548,7 +548,7 @@ async function factory (pkgName) {
         const [key, ...rest] = item.split(':').map(i => i.trim())
         let value = rest.join(':')
         const isStr = model && model.properties.find(p => p.name === key && ['string', 'text'].includes(p.type))
-        const neg = value[1] === '-' ? '-' : ''
+        const neg = value[0] === '-' ? '-' : ''
         if (neg === '-') value = value.slice(1)
         let op = ''
         while (nqlTokens.includes(value[0])) {
@@ -566,6 +566,15 @@ async function factory (pkgName) {
           return `${key}:${between}`
         }
         if (isStr) {
+          if (value[0] === '[' && value[value.length - 1] === ']') {
+            const items = value.slice(1, -1).split(',').map(i => {
+              i = i.trim()
+              if (i[0] !== "'") i = `'${i}`
+              if (i[i.length - 1] !== "'") i = `${i}'`
+              return i
+            })
+            return `${key}:${neg}[${items.join(',')}]`
+          }
           if (value[0] === "'") value = value.slice(1)
           if (value[value.length - 1] === "'") value = value.slice(0, -1)
           return `${key}:${neg}${op}'${value}'`

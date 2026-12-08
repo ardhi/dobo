@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-08
+
+- [2.49.0] Add `model.sanitizeStatRecord()`
+- [2.49.0] Add many small improvements and optimizations
+- [2.49.0] Bug fix in `parseNql()`
+- [2.49.0] Bug fix in `helper.sanitizeProp()`
+
 ## 2026-12-02
 
 - [2.48.0] Add `_fmt` columns to `_attachments`
