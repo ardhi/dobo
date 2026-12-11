@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-12
+
+- [2.49.3] Bug fix in `parseNql()`
+
 ## 2026-12-08
 
 - [2.49.2] Bug fix in attachment handling for main file

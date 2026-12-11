@@ -567,6 +567,7 @@ async function factory (pkgName) {
         }
         if (isStr) {
           if (value[0] === '[' && value[value.length - 1] === ']') {
+            if (value === '[]') return null
             const items = value.slice(1, -1).split(',').map(i => {
               i = i.trim()
               if (i[0] !== "'") i = `'${i}`
@@ -580,7 +581,7 @@ async function factory (pkgName) {
           return `${key}:${neg}${op}'${value}'`
         }
         return `${key}:${neg}${value}`
-      }).join('+')
+      }).filter(i => i !== null).join('+')
       return nql(sanitized).parse()
     }
 
