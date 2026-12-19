@@ -64,7 +64,7 @@ async function memoryAdapterFactory () {
         this.saving = false
       }
 
-      startInterval(handler, this.plugin.config.memDb.persistenceDur, 'memDbPersistence')
+      startInterval(handler, this.plugin.config.memDb.persistenceDur, { lockFile: 'memDbPersistence', scope: this })
     }
 
     async _getOldRecord (model, id, options = {}) {
@@ -133,14 +133,16 @@ async function memoryAdapterFactory () {
 
     async findAllRecord (model, filter = {}, options = {}) {
       const { hardCap } = this.app.dobo.getDefaultValues(options)
-      filter.limit = hardCap
+      if (hardCap > -1) filter.limit = hardCap
       delete filter.skip
       delete filter.page
       const { sort } = filter
       const cursor = this._getCursor(model, filter)
       cursor.limit(filter.limit)
       if (sort) cursor.sort(sort)
-      return { data: cursor.all(), hardCapped: true }
+      const result = { data: cursor.all() }
+      if (hardCap > -1) result.hardCapped = true
+      return result
     }
 
     async countRecord (model, filter = {}, options = {}) {

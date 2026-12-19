@@ -155,13 +155,13 @@ async function factory (pkgName) {
           filter: {
             limit: 25, // num of records per page
             maxLimit: 200, // max num of records per page
-            maxPage: 400, // max allowed page number
+            maxPage: 400, // max allowed page number, set to -1 to disable
             sort: ['dt:-1', 'updatedAt:-1', 'createdAt:-1', 'ts:-1', 'username', 'name']
           },
           cache: {
             ttlDur: '10s'
           },
-          hardCap: 10000, // max returned records
+          hardCap: 10000, // max returned records, set to -1 to disable
           warnings: true,
           attachment: {
             thumbSizes: ['s', 'm', 'l']
