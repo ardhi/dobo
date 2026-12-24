@@ -493,7 +493,7 @@ async function factory (pkgName) {
 
     checkAggregateParams = (params = {}) => {
       let { group, field, aggregates } = params
-      if (isString(aggregates)) aggregates = [aggregates]
+      if (isString(aggregates)) aggregates = aggregates.split(',').map(a => a.trim())
       params.aggregates = aggregates
       if (isEmpty(group)) throw this.error('fieldGroupMissing')
       // if (isEmpty(field)) throw this.error('fieldCalcMissing')
